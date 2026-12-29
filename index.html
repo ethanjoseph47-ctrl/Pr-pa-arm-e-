@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#17231c"><meta name="description" content="Espace de coaching militaire Ethan et Louis">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>MISSION PRÉPA</title>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><div class="mark">✦</div><div><b>MISSION PRÉPA</b><small>ESPACE DE COACHING MILITAIRE</small></div></div>
+    <button id="notifyBtn" class="iconbtn" title="Activer les notifications">♧</button>
+  </header>
+  <main>
+    <section id="authView" class="panel auth">
+      <p class="eyebrow">ACCÈS SÉCURISÉ</p><h1>Bienvenue<br><em>dans la mission.</em></h1>
+      <p class="muted">Connecte-toi à l'espace partagé d'Ethan et Louis.</p>
+      <label>Adresse e-mail<input id="email" type="email" autocomplete="email" placeholder="ton@email.com"></label>
+      <label>Mot de passe<input id="password" type="password" autocomplete="current-password" placeholder="6 caractères minimum"></label>
+      <div class="actions"><button id="loginBtn" class="primary">Se connecter</button><button id="signupBtn" class="secondary">Créer mon compte</button></div>
+      <p class="hint">À la première connexion, choisis le rôle Coach (Ethan) ou Élève (Louis).</p>
+      <div id="authMsg" class="message"></div>
+    </section>
+    <section id="appView" hidden>
+      <div class="hero">
+        <div><p class="eyebrow">PRÉPARATION MILITAIRE · SUIVI INDIVIDUEL</p><h1>OBJECTIF :<br><em>ARMÉE.</em></h1><p id="welcome" class="muted"></p></div>
+        <div class="crest">MP</div>
+      </div>
+      <nav class="tabs"><button class="tab active" data-tab="session">Séances</button><button class="tab" data-tab="feedback">Bilans</button><button class="tab" data-tab="profile">Profil</button></nav>
+      <section id="sessionTab" class="tabbody">
+        <div class="sectionhead"><div><p class="eyebrow">ORDRES DE MISSION</p><h2>Entraînements</h2></div><button id="newSessionBtn" class="primary small" hidden>＋ Créer</button></div>
+        <div id="sessionList" class="stack"></div>
+        <section id="editor" class="panel" hidden>
+          <p class="eyebrow">NOUVELLE MISSION</p><label>Titre<input id="sessionTitle" placeholder="Ex. Endurance et renforcement"></label>
+          <label>Date<input id="sessionDate" type="date"></label>
+          <label>Programme<textarea id="sessionBody" rows="9" placeholder="Échauffement&#10;10 min footing&#10;&#10;Course&#10;5 × 400 m"></textarea></label>
+          <div class="actions"><button id="publishBtn" class="primary">Publier la séance</button><button id="cancelEditBtn" class="secondary">Annuler</button></div>
+        </section>
+      </section>
+      <section id="feedbackTab" class="tabbody" hidden><div class="sectionhead"><div><p class="eyebrow">RETOUR TERRAIN</p><h2>Bilans de séance</h2></div></div><div id="feedbackList" class="stack"></div></section>
+      <section id="profileTab" class="tabbody" hidden><div class="panel"><p class="eyebrow">IDENTITÉ</p><h2 id="profileName">—</h2><p id="profileRole" class="muted"></p><button id="logoutBtn" class="secondary">Se déconnecter</button></div><div class="panel"><p class="eyebrow">NOTIFICATIONS</p><p class="muted">Autorise les notifications sur ton téléphone pour recevoir les alertes lorsque l'application est ouverte. Les notifications push lorsque l'application est fermée nécessitent une configuration supplémentaire.</p><button id="profileNotifyBtn" class="primary">Activer les notifications</button></div></section>
+    </section>
+    <div id="toast" class="toast" role="status"></div>
+  </main>
+  <footer>DISCIPLINE · RÉGULARITÉ · DÉPASSEMENT</footer>
+  <script type="module" src="app.js"></script>
+</body></html>
